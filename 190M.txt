@@ -1,0 +1,447 @@
+torchrun   --nproc-per-node=1 OLMo-3-1025-7B-pretrain-1.py   --save-folder=./path/to/save/checkpoints
+Setting env var 'TORCH_NCCL_AVOID_RECORD_STREAMS' to '1'
+Setting env var 'TORCH_DIST_INIT_BARRIER' to '1'
+Setting env var 'OLMO_SHARED_FS' to '1'
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[W329 20:04:38.467839246 ProcessGroupNCCL.cpp:924] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+Global rank 0 = local rank 0 = file system local rank 0
+[2026-03-29 20:04:38] INFO     [olmo_core.utils:227, rank=0] Setting env var 'OMP_NUM_THREADS' to '8'
+[2026-03-29 20:04:38] INFO     [olmo_core.utils:227, rank=0] Setting env var 'TOKENIZERS_PARALLELISM' to 'false'
+[2026-03-29 20:04:38] INFO     [olmo_core.train:148, rank=0] Using distributed backend cpu:gloo,cuda:nccl
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.transformer.config:295, rank=0] Building transformer with 267,424,512 total params, 190,354,176 non-embedding params
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.attention:412, rank=0] Using attention backend 'flash_2'
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.transformer.config:355, rank=0] Transformer(
+  (embeddings): Embedding(100352, 768)
+  (blocks): ModuleDict(
+    (0): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (1): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (2): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (3): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (4): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (5): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (6): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (7): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (8): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (9): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (10): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+    (11): ReorderedNormTransformerBlock(
+      (attention): Attention(
+        (w_q): Linear(in_features=768, out_features=768, bias=False)
+        (w_k): Linear(in_features=768, out_features=768, bias=False)
+        (w_v): Linear(in_features=768, out_features=768, bias=False)
+        (w_out): Linear(in_features=768, out_features=768, bias=False)
+        (q_norm): RMSNorm((768,), eps=1e-06)
+        (k_norm): RMSNorm((768,), eps=1e-06)
+        (rope): RotaryEmbedding()
+        (backend): FlashAttention2Backend()
+      )
+      (attention_norm): RMSNorm((768,), eps=1e-06)
+      (feed_forward): FeedForward(
+        (w1): Linear(in_features=768, out_features=3072, bias=False)
+        (w2): Linear(in_features=3072, out_features=768, bias=False)
+        (w3): Linear(in_features=768, out_features=3072, bias=False)
+      )
+      (feed_forward_norm): RMSNorm((768,), eps=1e-06)
+      (dropout): Identity()
+    )
+  )
+  (lm_head): LMHead(
+    (norm): RMSNorm((768,), eps=1e-06)
+    (w_out): Linear(in_features=768, out_features=100352, bias=False)
+  )
+)
+[2026-03-29 20:04:38] INFO     [olmo_core.nn.transformer.config:356, rank=0] Built model with:
+- 267,424,512 total params
+- 190,354,176 non-embedding params
+- 267,424,512 trainable params
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-03-29 20:04:38] INFO     [olmo_core.distributed.parallel:247, rank=0] Built 2D device mesh with shape (dp_replicate=1, dp_shard=1)
+[2026-03-29 20:04:38] INFO     [olmo_core.train.train_module.transformer.train_module:135, rank=0] Data parallel world size = 1
+[2026-03-29 20:04:39] INFO     [olmo_core.train.train_module.transformer.common:112, rank=0] Applied torch.compile() to the model
+[2026-03-29 20:04:39] INFO     [olmo_core.train.train_module.transformer.common:138, rank=0] Applied FSDP to the model with 2D device mesh with shape (dp_replicate=1, dp_shard=1)
+[2026-03-29 20:04:39] INFO     [olmo_core.train.train_module.transformer.common:149, rank=0] Initializing model weights...
+[2026-03-29 20:04:40] INFO     [olmo_core.train.train_module.transformer.train_module:192, rank=0] Building optimizer...
+[2026-03-29 20:04:40] INFO     [olmo_core.optim.config:199, rank=0] Building SkipStepAdamW optimizer with 2 param group(s)...
+[2026-03-29 20:04:40] INFO     [olmo_core.optim.config:207, rank=0] Group 0, 1 parameter(s):
+ - weight_decay: 0.0
+ - lr: 0.0003
+ - betas: [0.9, 0.95]
+ - eps: 1e-08
+ - initial_lr: 0.0003
+[2026-03-29 20:04:40] INFO     [olmo_core.optim.config:207, rank=0] Group 1, 134 parameter(s):
+ - lr: 0.0003
+ - betas: [0.9, 0.95]
+ - eps: 1e-08
+ - weight_decay: 0.1
+ - initial_lr: 0.0003
+[2026-03-29 20:04:40] INFO     [olmo_core.data.numpy_dataset:2383, rank=0] Assuming dtype 'uint32' based on vocab size
+[2026-03-29 20:04:53] INFO     [olmo_core.train.trainer:356, rank=0] Creating new process group for async bookkeeping
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-03-29 20:04:53] INFO     [olmo_core.data.numpy_dataset:2383, rank=0] Assuming dtype 'uint32' based on vocab size
+[2026-03-29 20:04:53] INFO     [olmo_core.data.numpy_dataset:908, rank=0] Gathering dataset document indices...
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/c4_en/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-5bcb0d0cd4e7fdc299b558e66e7b774e417bcf9b2062d2ef87d98ffee57aed17.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/dolma_books/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-0d06e00cb23f1de2f521dd4e556f9242e019ec5cfc769446f61d575c15efca97.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/dolma_common-crawl/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-c1f2889eebdd2ceff94987bf0531aa612900c5074aa9d07aad732169ce28b074.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/dolma_pes2o/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-e526346bcb97ae41e29383732ab884fb22163cf3542666a96fd104e46776efc5.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/dolma_reddit/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-203664c403a43f292954833699831f4e120496e8d7ea49289f081d807866ffae.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/dolma_stack/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-e99d7ed1dc3b6c5064661e290d83b9f675e18b13d0b149642467723dddf63a36.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/dolma_wiki/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-feda8ba9097d627e283b6d21882e56e72f5e1cc2638de57fd9e60c0a7b259409.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/ice/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-933c99cd5efefa479f8d2619fb732cda66d5dac2a675e10fea2df934edf86052.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/m2d2_s2orc/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-a755d14f428d54469c1cc539618af7e41ff88fa73ff683682173f21bab5d2d23.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/pile/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-a2ff150115d43afa96d5f11308419fe0e0b66ad93160a3729369c4093c4e8bdb.npy'
+[2026-03-29 20:04:54] INFO     [olmo_core.data.numpy_dataset:942, rank=0] Reusing instance indices for 'https://olmo-data.org/eval-data/perplexity/v3_small_dolma2-tokenizer/wikitext_103/val/part-0-00000.npy' at:
+'path/to/save/checkpoints/dataset-common/instance-indices-8192-497afeaebd4b8d3ca54241d4f670fd41a751365371b6b40cf49df172273c292c.npy'
+[2026-03-29 20:04:55] INFO     [httpx:1025, rank=0] HTTP Request: HEAD https://hf-mirror.com/allenai/dolma2-tokenizer/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 20:04:56] INFO     [httpx:1025, rank=0] HTTP Request: HEAD https://hf-mirror.com/api/resolve-cache/models/allenai/dolma2-tokenizer/5292e5d6c0f40b67cc765fe41bec991cf4345b5c/tokenizer.json "HTTP/1.1 200 OK"
+[2026-03-29 20:04:56] INFO     [httpx:1025, rank=0] HTTP Request: GET https://hf-mirror.com/api/resolve-cache/models/allenai/dolma2-tokenizer/5292e5d6c0f40b67cc765fe41bec991cf4345b5c/tokenizer.json "HTTP/1.1 200 OK"
+tokenizer.json: 4.24MB [00:02, 2.01MB/s]
+[2026-03-29 20:04:58] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 10058, 6944, 311]
+[2026-03-29 20:04:58] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 42 instances for downstream eval task 'arc_challenge_test_bpb_5shot' with max sequence length 384 tokens
+[2026-03-29 20:04:59] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 10058, 6944, 311]
+[2026-03-29 20:04:59] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 10058, 6944, 311]
+[2026-03-29 20:04:59] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 10058, 6944, 311]
+[2026-03-29 20:04:59] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 10058, 6944, 311]
+[2026-03-29 20:05:00] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 32 instances for downstream eval task 'arc_challenge_test_mc_5shot_fast' with max sequence length 512 tokens
+[2026-03-29 20:05:01] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 445, 718, 729]
+[2026-03-29 20:05:01] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 42 instances for downstream eval task 'arc_easy_test_bpb_5shot' with max sequence length 384 tokens
+[2026-03-29 20:05:01] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 445, 718, 729]
+[2026-03-29 20:05:01] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 445, 718, 729]
+[2026-03-29 20:05:01] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 445, 718, 729]
+[2026-03-29 20:05:01] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 445, 718, 729]
+[2026-03-29 20:05:05] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 32 instances for downstream eval task 'arc_easy_test_mc_5shot_fast' with max sequence length 512 tokens
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:05] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2618, 489, 220, 717, 284]
+[2026-03-29 20:05:06] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 128 instances for downstream eval task 'basic_skills_arithmetic_rc_5shot' with max sequence length 128 tokens
+[2026-03-29 20:05:06] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [755, 3645, 1292, 18465, 11]
+[2026-03-29 20:05:06] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [755, 3645, 1292, 18465, 11]
+[2026-03-29 20:05:06] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [755, 3645, 1292, 18465, 11]
+[2026-03-29 20:05:06] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [755, 3645, 1292, 18465, 11]
+[2026-03-29 20:05:06] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [755, 3645, 1292, 18465, 11]
+[2026-03-29 20:05:07] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 64 instances for downstream eval task 'basic_skills_coding_rc_5shot' with max sequence length 256 tokens
+[2026-03-29 20:05:07] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [32, 4279, 17677, 15105, 430]
+[2026-03-29 20:05:07] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [32, 4279, 17677, 15105, 430]
+[2026-03-29 20:05:07] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [32, 4279, 17677, 15105, 430]
+[2026-03-29 20:05:07] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [32, 4279, 17677, 15105, 430]
+[2026-03-29 20:05:08] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 128 instances for downstream eval task 'basic_skills_common_knowledge_rc_5shot' with max sequence length 128 tokens
+[2026-03-29 20:05:08] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2460, 61787, 48883, 6848, 13]
+[2026-03-29 20:05:08] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2460, 61787, 48883, 6848, 13]
+[2026-03-29 20:05:08] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2460, 61787, 48883, 6848, 13]
+[2026-03-29 20:05:08] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [2460, 61787, 48883, 6848, 13]
+[2026-03-29 20:05:09] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 64 instances for downstream eval task 'basic_skills_logical_reasoning_rc_5shot' with max sequence length 256 tokens
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [40, 622, 735, 445, 386]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [40, 622, 735, 445, 386]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [40, 622, 735, 445, 386]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [40, 622, 735, 445, 386]
+[2026-03-29 20:05:09] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 128 instances for downstream eval task 'basic_skills_pattern_rc_5shot' with max sequence length 128 tokens
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [53882, 364, 408, 6, 311]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [53882, 364, 408, 6, 311]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [53882, 364, 408, 6, 311]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [53882, 364, 408, 6, 311]
+[2026-03-29 20:05:09] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [53882, 364, 408, 6, 311]
+[2026-03-29 20:05:10] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 128 instances for downstream eval task 'basic_skills_string_operations_rc_5shot' with max sequence length 128 tokens
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [198, 755, 10134, 11607, 1161]
+[2026-03-29 20:05:10] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 14 instances for downstream eval task 'codex_humaneval_gold_bpb_3shot' with max sequence length 1,152 tokens
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [8144, 264, 10344, 734, 311]
+[2026-03-29 20:05:10] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 21 instances for downstream eval task 'codex_mbpp_gold_bpb_3shot' with max sequence length 768 tokens
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:10] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14924, 25, 2895, 3963, 374]
+[2026-03-29 20:05:11] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 64 instances for downstream eval task 'copycolors_10way_fast' with max sequence length 256 tokens
+[2026-03-29 20:05:11] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [14884, 25, 2650, 311, 37586]
+[2026-03-29 20:05:12] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 32 instances for downstream eval task 'hellaswag_bpb_5shot' with max sequence length 512 tokens
+[2026-03-29 20:05:12] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [32298, 512, 10086, 279, 8106]
+[2026-03-29 20:05:12] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 8 instances for downstream eval task 'minerva_math_500_gold_bpb_0shot' with max sequence length 2,048 tokens
+[2026-03-29 20:05:12] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:20] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 5 instances for downstream eval task 'mmlu_humanities_test_bpb_5shot' with max sequence length 2,816 tokens
+[2026-03-29 20:05:20] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:32] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 5 instances for downstream eval task 'mmlu_humanities_test_mc_5shot_fast' with max sequence length 3,200 tokens
+[2026-03-29 20:05:32] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:35] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 14 instances for downstream eval task 'mmlu_other_test_bpb_5shot' with max sequence length 1,152 tokens
+[2026-03-29 20:05:35] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:39] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 11 instances for downstream eval task 'mmlu_other_test_mc_5shot_fast' with max sequence length 1,408 tokens
+[2026-03-29 20:05:39] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:41] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 25 instances for downstream eval task 'mmlu_social_sciences_test_bpb_5shot' with max sequence length 640 tokens
+[2026-03-29 20:05:41] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:46] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 11 instances for downstream eval task 'mmlu_social_sciences_test_mc_5shot_fast' with max sequence length 1,408 tokens
+[2026-03-29 20:05:47] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:49] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 18 instances for downstream eval task 'mmlu_stem_test_bpb_5shot' with max sequence length 896 tokens
+[2026-03-29 20:05:49] INFO     [olmo_eval.tasks:106, rank=0] First tokens of in-loop eval context: [791, 2768, 527, 5361, 5873]
+[2026-03-29 20:05:53] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 14 instances for downstream eval task 'mmlu_stem_test_mc_5shot_fast' with max sequence length 1,152 tokens
+[2026-03-29 20:05:53] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [8144, 264, 272, 1044, 734]
+[2026-03-29 20:05:53] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 16 instances for downstream eval task 'mt_mbpp_cpp_gold_bpb_3shot' with max sequence length 1,024 tokens
+[2026-03-29 20:05:53] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [8144, 264, 1674, 734, 311]
+[2026-03-29 20:05:54] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 16 instances for downstream eval task 'mt_mbpp_java_gold_bpb_3shot' with max sequence length 1,024 tokens
+[2026-03-29 20:05:54] INFO     [olmo_eval.tasks:1642, rank=0] First tokens of in-loop eval context: [8144, 264, 23941, 734, 311]
+[2026-03-29 20:05:54] INFO     [olmo_core.train.callbacks.evaluator_callback:355, rank=0] Using per-rank batch size of 18 instances for downstream eval task 'mt_mbpp_rust_gold_bpb_3shot' with max sequence length 896 tokens
+[2026-03-29 20:05:54] INFO     [olmo_core.train.callbacks.config_saver:52, rank=0] Setting config for 'comet' callback of type 'CometCallback'
+[2026-03-29 20:05:54] INFO     [olmo_core.train.callbacks.config_saver:52, rank=0] Setting config for 'wandb' callback of type 'WandBCallback'
+[2026-03-29 20:05:54] WARNING  [olmo_core.train.trainer:666, rank=0] No checkpoint found in save folder ('./path/to/save/checkpoints') or load path ('None'), will train from scratch...
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:679, rank=0] Callback order:
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 1: checkpointer
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 2: monkey_patcher
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 3: comet
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 4: wandb
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 5: config_saver
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 6: console_logger
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 7: garbage_collector
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 8: lm_evaluator
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 9: downstream_evaluator
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:681, rank=0]   - Callback 10: speed_monitor
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:683, rank=0] Training for 1,192,093 steps
+[2026-03-29 20:05:54] INFO     [olmo_core.train.trainer:900, rank=0] Saving checkpoint for step 0 to 'path/to/save/checkpoints/step0'...
+[2026-03-29 20:05:56] INFO     [olmo_core.train.trainer:904, rank=0] Checkpoint saved
+[2026-03-29 20:05:56] INFO     [olmo_core.train.callbacks.garbage_collector:33, rank=0] Automatic GC disabled for training, will run GC every 1000 steps
+[2026-03-29 20:05:56] INFO     [olmo_core.train.callbacks.speed_monitor:96, rank=0] Device: NVIDIA L20, Device peak FLOPS: 156000000000000
+[2026-03-29 20:05:56] INFO     [olmo_core.train.trainer:1312, rank=0] Starting forward/backward dry-run batch...
+[2026-03-29 20:07:35] INFO     [olmo_core.train.trainer:1314, rank=0] Dry-run complete
+[2026-03-29 20:07:35] INFO     [olmo_core.data.data_loader:505, rank=0] Saving global data order indices for seed 34521 and epoch 1 to:
+'path/to/save/checkpoints/global_indices_dataset_size723872890_epoch1_seed34521_v1.npy'...
+[2026-03-29 20:08:20] INFO     [olmo_core.data.data_loader:515, rank=0] Global data order indices saved to:
+'path/to/save/checkpoints/global_indices_dataset_size723872890_epoch1_seed34521_v1.npy'
+[2026-03-29 20:08:20] INFO     [olmo_core.train.trainer:1319, rank=0] Starting epoch 1...
